@@ -1,0 +1,93 @@
+CREATE DATABASE IF NOT EXISTS villa;
+
+
+USE villa;
+
+
+CREATE TABLE IF NOT EXISTS productos (
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_producto VARCHAR(255) NOT NULL,
+    codigo VARCHAR(50) UNIQUE NOT NULL,
+    fecha_vencimiento DATE
+);
+
+CREATE TABLE productos (
+    id_producto INT IDENTITY(1,1) PRIMARY KEY, -- IDENTITY(1,1) para auto-incremento en SQL Server
+    nombre_producto VARCHAR(255) NOT NULL,
+    codigo VARCHAR(50) UNIQUE NOT NULL,
+    fecha_vencimiento DATE
+);
+
+-- ========= Tablas para Ventas (MySQL) =========
+
+CREATE TABLE IF NOT EXISTS puntos_venta (
+    id_punto_venta INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    direccion VARCHAR(255),
+    telefono VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS ventas (
+    id_venta INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATETIME NOT NULL,
+    total DECIMAL(10, 2) NOT NULL,
+    total_iva DECIMAL(10, 2),
+    descuento DECIMAL(10, 2),
+    forma_pago VARCHAR(50),
+    estado VARCHAR(50),
+    observaciones TEXT,
+    id_punto_venta INT,
+    FOREIGN KEY (id_punto_venta) REFERENCES puntos_venta(id_punto_venta)
+);
+
+CREATE TABLE IF NOT EXISTS detalle_ventas (
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+    id_venta INT NOT NULL,
+    id_producto INT NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(10, 2) NOT NULL,
+    subtotal DECIMAL(10, 2) NOT NULL,
+    monto_iva DECIMAL(10, 2),
+    precio_final DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (id_venta) REFERENCES ventas(id_venta),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);
+
+
+-- ========= Tablas para Ventas (SQL Server) =========
+
+-- Nota: En un script real, no se ejecutarían ambos bloques. Se elige uno según el motor.
+-- Se incluyen aquí para referencia.
+
+CREATE TABLE puntos_venta (
+    id_punto_venta INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    direccion VARCHAR(255),
+    telefono VARCHAR(50)
+);
+
+CREATE TABLE ventas (
+    id_venta INT IDENTITY(1,1) PRIMARY KEY,
+    fecha DATETIME NOT NULL,
+    total DECIMAL(10, 2) NOT NULL,
+    total_iva DECIMAL(10, 2),
+    descuento DECIMAL(10, 2),
+    forma_pago VARCHAR(50),
+    estado VARCHAR(50),
+    observaciones TEXT,
+    id_punto_venta INT,
+    FOREIGN KEY (id_punto_venta) REFERENCES puntos_venta(id_punto_venta)
+);
+
+CREATE TABLE detalle_ventas (
+    id_detalle INT IDENTITY(1,1) PRIMARY KEY,
+    id_venta INT NOT NULL,
+    id_producto INT NOT NULL,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(10, 2) NOT NULL,
+    subtotal DECIMAL(10, 2) NOT NULL,
+    monto_iva DECIMAL(10, 2),
+    precio_final DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (id_venta) REFERENCES ventas(id_venta),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);

@@ -1,0 +1,816 @@
+tsql -H 192.168.10.100 -p 1433 -U Soporte -P Soporte_2023 -D Arbol -v
+locale is "es_AR.UTF-8"
+locale charset is "UTF-8"
+using default charset "UTF-8"
+Setting Arbol as default database in login packet
+Error 20002 (severity 9):
+	Adaptive Server connection failed
+There was a problem connecting to the server
+javier@javier-HP-Laptop-15-bs0xx:~$ cat /home/javier/freetds.log
+21:29:47.957456 13047 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:29:47 with debug flags 0xffff.
+21:29:47.957819 13047 (iconv.c:367):tds_iconv_open(0x5f6b7247cf90, UTF-8)
+21:29:47.958399 13047 (iconv.c:198):local name for ISO-8859-1 is ISO-8859-1
+21:29:47.958445 13047 (iconv.c:198):local name for UTF-8 is UTF-8
+21:29:47.958470 13047 (iconv.c:198):local name for UCS-2LE is UCS-2LE
+21:29:47.958493 13047 (iconv.c:198):local name for UCS-2BE is UCS-2BE
+21:29:47.958564 13047 (iconv.c:389):setting up conversions for client charset "UTF-8"
+21:29:47.958589 13047 (iconv.c:391):preparing iconv for "UTF-8" <-> "UCS-2LE" conversion
+21:29:47.959168 13047 (iconv.c:430):tds_iconv_open: done
+21:29:47.959260 13047 (net.c:391):Connecting with protocol version 7.4
+21:29:47.959426 13047 (net.c:318):Connecting to 192.168.10.100 port 1433
+21:29:47.960097 13047 (net.c:340):tds_setup_socket: connect(2) returned "Operación en curso"
+21:30:10.851982 13099 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:30:10 with debug flags 0xffff.
+21:30:10.852514 13099 (iconv.c:367):tds_iconv_open(0x59c1fb543f90, UTF-8)
+21:30:10.853082 13099 (iconv.c:198):local name for ISO-8859-1 is ISO-8859-1
+21:30:10.853133 13099 (iconv.c:198):local name for UTF-8 is UTF-8
+21:30:10.853156 13099 (iconv.c:198):local name for UCS-2LE is UCS-2LE
+21:30:10.853177 13099 (iconv.c:198):local name for UCS-2BE is UCS-2BE
+21:30:10.853240 13099 (iconv.c:389):setting up conversions for client charset "UTF-8"
+21:30:10.853264 13099 (iconv.c:391):preparing iconv for "UTF-8" <-> "UCS-2LE" conversion
+21:30:10.853556 13099 (iconv.c:430):tds_iconv_open: done
+21:30:10.853585 13099 (net.c:391):Connecting with protocol version 7.4
+21:30:10.853668 13099 (net.c:318):Connecting to 192.168.10.100 port 1433
+21:30:10.854185 13099 (net.c:340):tds_setup_socket: connect(2) returned "Operación en curso"
+21:30:13.936137 13099 (net.c:528):tds_open_socket() succeeded
+21:30:13.936342 13099 (packet.c:852):Sending packet
+0000 12 01 00 3a 00 00 00 00-00 00 1a 00 06 01 00 20 |...:.... ....... |
+0010 00 01 02 00 21 00 0c 03-00 2d 00 04 04 00 31 00 |....!... .-....1.|
+0020 01 ff 09 00 00 00 00 00-00 4d 53 53 51 4c 53 65 |........ .MSSQLSe|
+0030 72 76 65 72 00 2b 33 00-00 00                   |rver.+3. ..|
+
+21:30:13.943202 13099 (packet.c:410):Received packet
+0000 04 01 00 2b 00 00 01 00-00 00 1a 00 06 01 00 20 |...+.... ....... |
+0010 00 01 02 00 21 00 01 03-00 22 00 00 04 00 22 00 |....!... ."....".|
+0020 01 ff 0c 00 10 04 00 00-00 00 00                |........ ...|
+
+21:30:13.943356 13099 (login.c:1342):detected crypt flag 0
+21:30:13.943500 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Allocating epoch #0
+21:30:13.943647 13099 (tls.c:202):GNUTLS: level 2:
+  added 3 protocols, 29 ciphersuites, 19 sig algos and 10 groups into priority list
+21:30:13.943714 13099 (tls.c:202):GNUTLS: level 2:
+  added 3 protocols, 29 ciphersuites, 19 sig algos and 10 groups into priority list
+21:30:13.943740 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Allocating epoch #1
+21:30:13.943769 13099 (tls.c:202):GNUTLS: level 4:
+  HSK[0x59c1fb5618c0]: Adv. version: 3.3
+21:30:13.943848 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.02 (GNUTLS_AES_256_GCM_SHA384)
+21:30:13.944011 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.03 (GNUTLS_CHACHA20_POLY1305_SHA256)
+21:30:13.944034 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.01 (GNUTLS_AES_128_GCM_SHA256)
+21:30:13.944057 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.04 (GNUTLS_AES_128_CCM_SHA256)
+21:30:13.944079 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2c (GNUTLS_ECDHE_ECDSA_AES_256_GCM_SHA384)
+21:30:13.944100 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.a9 (GNUTLS_ECDHE_ECDSA_CHACHA20_POLY1305)
+21:30:13.944122 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.ad (GNUTLS_ECDHE_ECDSA_AES_256_CCM)
+21:30:13.944144 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.0a (GNUTLS_ECDHE_ECDSA_AES_256_CBC_SHA1)
+21:30:13.944165 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2b (GNUTLS_ECDHE_ECDSA_AES_128_GCM_SHA256)
+21:30:13.944212 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.ac (GNUTLS_ECDHE_ECDSA_AES_128_CCM)
+21:30:13.944234 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.09 (GNUTLS_ECDHE_ECDSA_AES_128_CBC_SHA1)
+21:30:13.944292 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.30 (GNUTLS_ECDHE_RSA_AES_256_GCM_SHA384)
+21:30:13.944314 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.a8 (GNUTLS_ECDHE_RSA_CHACHA20_POLY1305)
+21:30:13.944336 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.14 (GNUTLS_ECDHE_RSA_AES_256_CBC_SHA1)
+21:30:13.944356 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2f (GNUTLS_ECDHE_RSA_AES_128_GCM_SHA256)
+21:30:13.944377 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.13 (GNUTLS_ECDHE_RSA_AES_128_CBC_SHA1)
+21:30:13.944398 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9d (GNUTLS_RSA_AES_256_GCM_SHA384)
+21:30:13.944419 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9d (GNUTLS_RSA_AES_256_CCM)
+21:30:13.944440 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.35 (GNUTLS_RSA_AES_256_CBC_SHA1)
+21:30:13.944460 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9c (GNUTLS_RSA_AES_128_GCM_SHA256)
+21:30:13.944481 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9c (GNUTLS_RSA_AES_128_CCM)
+21:30:13.944502 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.2f (GNUTLS_RSA_AES_128_CBC_SHA1)
+21:30:13.944523 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9f (GNUTLS_DHE_RSA_AES_256_GCM_SHA384)
+21:30:13.944543 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.aa (GNUTLS_DHE_RSA_CHACHA20_POLY1305)
+21:30:13.944564 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9f (GNUTLS_DHE_RSA_AES_256_CCM)
+21:30:13.944584 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.39 (GNUTLS_DHE_RSA_AES_256_CBC_SHA1)
+21:30:13.944605 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9e (GNUTLS_DHE_RSA_AES_128_GCM_SHA256)
+21:30:13.944626 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9e (GNUTLS_DHE_RSA_AES_128_CCM)
+21:30:13.944647 13099 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.33 (GNUTLS_DHE_RSA_AES_128_CBC_SHA1)
+21:30:13.944684 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Key Share/51) for 'client hello'
+21:30:13.944708 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sending key share for SECP256R1
+21:30:13.945022 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sending key share for X25519
+21:30:13.945186 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Key Share/51 (107 bytes)
+21:30:13.945209 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Encrypt-then-MAC/22) for 'client hello'
+21:30:13.945232 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Supported EC Point Formats/11) for 'client hello'
+21:30:13.945253 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Supported EC Point Formats/11 (2 bytes)
+21:30:13.945274 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Session Ticket/35) for 'client hello'
+21:30:13.945307 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Session Ticket/35 (0 bytes)
+21:30:13.945329 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Record Size Limit/28) for 'client hello'
+21:30:13.945351 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Record Size Limit/28 (2 bytes)
+21:30:13.945372 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Server Certificate Type/20) for 'client hello'
+21:30:13.945394 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Cookie/44) for 'client hello'
+21:30:13.945416 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Supported Versions/43) for 'client hello'
+21:30:13.945453 13099 (tls.c:202):GNUTLS: level 2:
+  Advertizing version 3.4
+21:30:13.945474 13099 (tls.c:202):GNUTLS: level 2:
+  Advertizing version 3.3
+21:30:13.945496 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Supported Versions/43 (5 bytes)
+21:30:13.945517 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Post Handshake Auth/49) for 'client hello'
+21:30:13.945538 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Client Certificate Type/19) for 'client hello'
+21:30:13.945560 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Extended Master Secret/23) for 'client hello'
+21:30:13.945581 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Early Data/42) for 'client hello'
+21:30:13.945602 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Server Name Indication/0) for 'client hello'
+21:30:13.945624 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Safe Renegotiation/65281) for 'client hello'
+21:30:13.945647 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Safe Renegotiation/65281 (1 bytes)
+21:30:13.945669 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Supported Groups/10) for 'client hello'
+21:30:13.945690 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group SECP256R1 (0x17)
+21:30:13.945710 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group SECP384R1 (0x18)
+21:30:13.945730 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group SECP521R1 (0x19)
+21:30:13.945750 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group X25519 (0x1d)
+21:30:13.945771 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group X448 (0x1e)
+21:30:13.945791 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group FFDHE2048 (0x100)
+21:30:13.945831 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group FFDHE3072 (0x101)
+21:30:13.945852 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group FFDHE4096 (0x102)
+21:30:13.945873 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group FFDHE6144 (0x103)
+21:30:13.945893 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sent group FFDHE8192 (0x104)
+21:30:13.945914 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Supported Groups/10 (22 bytes)
+21:30:13.945935 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Signature Algorithms/13) for 'client hello'
+21:30:13.945957 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (4.1) RSA-SHA256
+21:30:13.945978 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.9) RSA-PSS-SHA256
+21:30:13.945998 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.4) RSA-PSS-RSAE-SHA256
+21:30:13.946019 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (4.3) ECDSA-SHA256
+21:30:13.946039 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.7) EdDSA-Ed25519
+21:30:13.946060 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (5.1) RSA-SHA384
+21:30:13.946080 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.10) RSA-PSS-SHA384
+21:30:13.946100 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.5) RSA-PSS-RSAE-SHA384
+21:30:13.946120 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (5.3) ECDSA-SHA384
+21:30:13.946141 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.8) EdDSA-Ed448
+21:30:13.946161 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (6.1) RSA-SHA512
+21:30:13.946181 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.11) RSA-PSS-SHA512
+21:30:13.946201 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (8.6) RSA-PSS-RSAE-SHA512
+21:30:13.946240 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (6.3) ECDSA-SHA512
+21:30:13.946261 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (2.1) RSA-SHA1
+21:30:13.946282 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: sent signature algo (2.3) ECDSA-SHA1
+21:30:13.946303 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension Signature Algorithms/13 (34 bytes)
+21:30:13.946324 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Maximum Record Size/1) for 'client hello'
+21:30:13.946345 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (SRTP/14) for 'client hello'
+21:30:13.946367 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (OCSP Status Request/5) for 'client hello'
+21:30:13.946389 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension OCSP Status Request/5 (5 bytes)
+21:30:13.946410 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (ALPN/16) for 'client hello'
+21:30:13.946431 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (PSK Key Exchange Modes/45) for 'client hello'
+21:30:13.946452 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension PSK Key Exchange Modes/45 (3 bytes)
+21:30:13.946474 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Compress Certificate/27) for 'client hello'
+21:30:13.946495 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (ClientHello Padding/21) for 'client hello'
+21:30:13.946518 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Sending extension ClientHello Padding/21 (152 bytes)
+21:30:13.946539 13099 (tls.c:202):GNUTLS: level 4:
+  EXT[0x59c1fb5618c0]: Preparing extension (Pre Shared Key/41) for 'client hello'
+21:30:13.946573 13099 (tls.c:202):GNUTLS: level 4:
+  HSK[0x59c1fb5618c0]: CLIENT HELLO was queued [512 bytes]
+21:30:13.946597 13099 (tls.c:202):GNUTLS: level 11:
+  HWRITE: enqueued [CLIENT HELLO] 512. Total 512 bytes.
+21:30:13.946619 13099 (tls.c:202):GNUTLS: level 11:
+  HWRITE FLUSH: 512 bytes in buffer.
+21:30:13.946654 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Preparing Packet Handshake(22) with length: 512 and min pad: 0
+21:30:13.946677 13099 (tls.c:202):GNUTLS: level 9:
+  ENC[0x59c1fb5618c0]: cipher: NULL, MAC: MAC-NULL, Epoch: 0
+21:30:13.946699 13099 (tls.c:202):GNUTLS: level 11:
+  WRITE: enqueued 517 bytes for 0x59c1fb544360. Total 517 bytes.
+21:30:13.946720 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Sent Packet[1] Handshake(22) in epoch 0 and length: 517
+21:30:13.946742 13099 (tls.c:202):GNUTLS: level 11:
+  HWRITE: wrote 1 bytes, 0 bytes left.
+21:30:13.946763 13099 (tls.c:202):GNUTLS: level 11:
+  WRITE FLUSH: 517 bytes in buffer.
+21:30:13.946783 13099 (tls.c:147):in tds_push_func_login
+21:30:13.946816 13099 (tls.c:202):GNUTLS: level 11:
+  WRITE: wrote 517 bytes, 0 bytes left.
+21:30:13.946844 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[get_last_packet]:1138
+21:30:13.946867 13099 (tls.c:117):in tds_pull_func_login
+21:30:13.946910 13099 (packet.c:852):Sending packet
+0000 12 01 02 0d 00 00 00 00-16 03 03 02 00 01 00 01 |........ ........|
+0010 fc 03 03 70 db e7 40 d5-8d eb 48 2f 46 44 5f 9a |...p..@. ..H/FD_.|
+0020 81 94 87 11 3c d7 48 bf-3b 4a 8f 50 c2 4c 65 91 |....<.H. ;J.P.Le.|
+0030 4b 6d 6b 20 72 ea 53 f0-23 c3 8b bc 07 56 f2 f3 |Kmk r.S. #....V..|
+0040 69 69 57 97 60 a0 14 49-50 df 04 3f b2 a9 e7 97 |iiW.`..I P..?....|
+0050 63 36 25 da 00 3a 13 02-13 03 13 01 13 04 c0 2c |c6%..:.. .......,|
+0060 cc a9 c0 ad c0 0a c0 2b-c0 ac c0 09 c0 30 cc a8 |.......+ .....0..|
+0070 c0 14 c0 2f c0 13 00 9d-c0 9d 00 35 00 9c c0 9c |.../.... ...5....|
+0080 00 2f 00 9f cc aa c0 9f-00 39 00 9e c0 9e 00 33 |./...... .9.....3|
+0090 01 00 01 79 00 33 00 6b-00 69 00 17 00 41 04 9d |...y.3.k .i...A..|
+00a0 10 bd eb 0a b8 94 e7 de-05 a2 8f 90 59 61 d1 38 |........ ....Ya.8|
+00b0 13 17 77 45 7a 35 e6 c0-4d f0 8e 56 78 e7 b1 80 |..wEz5.. M..Vx...|
+00c0 bd f8 a1 3f e4 92 87 88-c3 3e 69 02 db fc f3 fb |...?.... .>i.....|
+00d0 17 35 67 7c 54 e2 0a 9d-c7 99 77 ce a9 55 e2 00 |.5g|T... ..w..U..|
+00e0 1d 00 20 dd 84 be 88 35-25 aa 93 3f 18 fd 7b 7a |.. ....5 %..?..{z|
+00f0 df ae 2c b9 fc a7 e2 e6-80 52 1e 98 30 94 d8 80 |..,..... .R..0...|
+0100 57 62 0f 00 0b 00 02 01-00 00 23 00 00 00 1c 00 |Wb...... ..#.....|
+0110 02 40 01 00 2b 00 05 04-03 04 03 03 ff 01 00 01 |.@..+... ........|
+0120 00 00 0a 00 16 00 14 00-17 00 18 00 19 00 1d 00 |........ ........|
+0130 1e 01 00 01 01 01 02 01-03 01 04 00 0d 00 22 00 |........ ......".|
+0140 20 04 01 08 09 08 04 04-03 08 07 05 01 08 0a 08 | ....... ........|
+0150 05 05 03 08 08 06 01 08-0b 08 06 06 03 02 01 02 |........ ........|
+0160 03 00 05 00 05 01 00 00-00 00 00 2d 00 03 02 01 |........ ...-....|
+0170 00 00 15 00 98 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+0180 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+0190 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01a0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01b0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01c0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01d0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01e0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01f0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+0200 00 00 00 00 00 00 00 00-00 00 00 00 00          |........ .....|
+
+21:30:13.967323 13099 (packet.c:410):Received packet
+0000 12 01 02 6b 00 00 00 00-16 03 01 02 5e 02 00 00 |...k.... ....^...|
+0010 4d 03 01 68 36 5b 96 20-68 c8 2d 13 f4 9f ee 15 |M..h6[.  h.-.....|
+0020 3e 15 1d 89 17 1c 04 21-0e 76 f1 7e ef 9e 60 eb |>......! .v.~..`.|
+0030 a8 8b 86 20 53 01 00 00-a2 a2 50 3f 76 06 4c 78 |... S... ..P?v.Lx|
+0040 6a c1 ce c2 68 a5 4e ac-f9 ac af 41 ed ef 10 92 |j...h.N. ...A....|
+0050 26 c3 41 16 00 2f 00 00-05 ff 01 00 01 00 0b 00 |&.A../.. ........|
+0060 02 05 00 02 02 00 01 ff-30 82 01 fb 30 82 01 64 |........ 0...0..d|
+0070 a0 03 02 01 02 02 10 4f-73 97 20 ea 67 a3 90 4a |.......O s. .g..J|
+0080 41 40 2d 3b ad e7 c3 30-0d 06 09 2a 86 48 86 f7 |A@-;...0 ...*.H..|
+0090 0d 01 01 05 05 00 30 3b-31 39 30 37 06 03 55 04 |......0; 1907..U.|
+00a0 03 1e 30 00 53 00 53 00-4c 00 5f 00 53 00 65 00 |..0.S.S. L._.S.e.|
+00b0 6c 00 66 00 5f 00 53 00-69 00 67 00 6e 00 65 00 |l.f._.S. i.g.n.e.|
+00c0 64 00 5f 00 46 00 61 00-6c 00 6c 00 62 00 61 00 |d._.F.a. l.l.b.a.|
+00d0 63 00 6b 30 20 17 0d 32-35 30 35 32 30 30 30 32 |c.k0 ..2 50520002|
+00e0 31 33 33 5a 18 0f 32 30-35 35 30 35 32 30 30 30 |133Z..20 55052000|
+00f0 32 31 33 33 5a 30 3b 31-39 30 37 06 03 55 04 03 |2133Z0;1 907..U..|
+0100 1e 30 00 53 00 53 00 4c-00 5f 00 53 00 65 00 6c |.0.S.S.L ._.S.e.l|
+0110 00 66 00 5f 00 53 00 69-00 67 00 6e 00 65 00 64 |.f._.S.i .g.n.e.d|
+0120 00 5f 00 46 00 61 00 6c-00 6c 00 62 00 61 00 63 |._.F.a.l .l.b.a.c|
+0130 00 6b 30 81 9f 30 0d 06-09 2a 86 48 86 f7 0d 01 |.k0..0.. .*.H....|
+0140 01 01 05 00 03 81 8d 00-30 81 89 02 81 81 00 ca |........ 0.......|
+0150 52 36 6f 82 31 f1 59 c4-d6 e4 8a bb 29 60 c8 15 |R6o.1.Y. ....)`..|
+0160 7e 25 5c 60 de 39 7d d6-6d b8 d6 c4 26 60 34 c5 |~%\`.9}. m...&`4.|
+0170 89 c3 9b 90 bf 26 d9 6e-5c 0e 16 43 5d c2 91 c4 |.....&.n \..C]...|
+0180 cf 80 60 9b d6 1e 98 87-1f b5 aa 0e 4d 3b f8 0b |..`..... ....M;..|
+0190 42 3f 7f 95 87 d8 d1 d6-a6 e0 ba 58 c7 74 59 68 |B?...... ...X.tYh|
+01a0 12 db 64 4a 1d fe bb ce-a2 cb b1 c1 f7 f4 7b 74 |..dJ.... ......{t|
+01b0 04 0d fe 6f 05 cf ea 7f-1c a1 f6 3d 6c e3 8c 90 |...o.... ...=l...|
+01c0 15 9d 6b 2f 02 46 82 40-fe c3 4f 59 0a ba cf 02 |..k/.F.@ ..OY....|
+01d0 03 01 00 01 30 0d 06 09-2a 86 48 86 f7 0d 01 01 |....0... *.H.....|
+01e0 05 05 00 03 81 81 00 2b-80 c7 74 ae b2 6a 19 c1 |.......+ ..t..j..|
+01f0 17 af 92 55 88 21 cb f9-c5 8e a8 e5 f9 ed 97 cf |...U.!.. ........|
+0200 a7 6e 30 9c 12 84 f3 de-a1 7e 1e f3 ac 22 64 52 |.n0..... .~..."dR|
+0210 ae 2e bb 3d 09 8e d4 63-6f 82 73 b4 24 de 63 8a |...=...c o.s.$.c.|
+0220 00 2b 98 4d 2d 4a f1 2f-3d c6 3b 56 d7 95 7f c6 |.+.M-J./ =.;V....|
+0230 5e 33 ef 5e 11 c0 7f 5e-62 53 94 eb 05 94 e1 6f |^3.^...^ bS.....o|
+0240 a6 1b 2f 58 d1 32 ac f4-a9 7c 2b 08 1d a1 89 0f |../X.2.. .|+.....|
+0250 3e e2 13 3c f5 46 db d8-be 4b 80 ce 23 68 85 67 |>..<.F.. .K..#h.g|
+0260 ff 4b 7e d3 6d 0f 70 0e-00 00 00                |.K~.m.p. ...|
+
+21:30:13.967670 13099 (tls.c:202):GNUTLS: level 10:
+  READ: Got 5 bytes from 0x59c1fb544360
+21:30:13.967694 13099 (tls.c:202):GNUTLS: level 10:
+  READ: read 5 bytes from 0x59c1fb544360
+21:30:13.967716 13099 (tls.c:202):GNUTLS: level 10:
+  RB: Have 0 bytes into buffer. Adding 5 bytes.
+21:30:13.967736 13099 (tls.c:202):GNUTLS: level 10:
+  RB: Requested 5 bytes
+21:30:13.967761 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: SSL 3.1 Handshake packet received. Epoch 0, length: 606
+21:30:13.967783 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Expected Packet Handshake(22)
+21:30:13.967828 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Received Packet Handshake(22) with length: 606
+21:30:13.967882 13099 (tls.c:117):in tds_pull_func_login
+21:30:13.967914 13099 (tls.c:202):GNUTLS: level 10:
+  READ: Got 606 bytes from 0x59c1fb544360
+21:30:13.967935 13099 (tls.c:202):GNUTLS: level 10:
+  READ: read 606 bytes from 0x59c1fb544360
+21:30:13.967956 13099 (tls.c:202):GNUTLS: level 10:
+  RB: Have 5 bytes into buffer. Adding 606 bytes.
+21:30:13.967976 13099 (tls.c:202):GNUTLS: level 10:
+  RB: Requested 611 bytes
+21:30:13.968004 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Decrypted Packet[0] Handshake(22) with length: 606
+21:30:13.968034 13099 (tls.c:202):GNUTLS: level 4:
+  HSK[0x59c1fb5618c0]: SERVER HELLO (2) was received. Length 77[602], frag offset 0, frag length: 77, sequence: 0
+21:30:13.968059 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[get_last_packet]:1130
+21:30:13.968082 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[_gnutls_handshake_io_recv_int]:1374
+21:30:13.968104 13099 (tls.c:202):GNUTLS: level 4:
+  HSK[0x59c1fb5618c0]: Server's version: 3.1
+21:30:13.968128 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[read_server_hello]:1984
+21:30:13.968149 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[_gnutls_recv_handshake]:1656
+21:30:13.968171 13099 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[handshake_client]:3093
+21:30:13.968201 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Start of epoch cleanup
+21:30:13.968222 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: End of epoch cleanup
+21:30:13.968246 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Epoch #0 freed
+21:30:13.968267 13099 (tls.c:202):GNUTLS: level 5:
+  REC[0x59c1fb5618c0]: Epoch #1 freed
+21:30:13.968493 13099 (tls.c:567):handshake failed: A packet with illegal or unsupported version was received.
+21:30:13.968515 13099 (login.c:599):login packet rejected
+21:30:13.968535 13099 (query.c:3757):tds_disconnect() 
+21:30:13.968743 13099 (util.c:179):Changed query state from IDLE to DEAD
+21:30:13.968767 13099 (util.c:333):tdserror(0x59c1fb543f50, 0x59c1fb544360, 20002, 0)
+21:30:13.968846 13099 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:30:13.968874 13099 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:30:13.968896 13099 (mem.c:656):tds_free_all_results()
+21:41:36.460944 13370 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:41:36 with debug flags 0xffff.
+21:41:36.461954 13370 (util.c:333):tdserror(0x5e8454d35f50, 0x5e8454d36390, 20214, 0)
+21:41:36.462108 13370 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:41:36.462136 13370 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:41:36.462164 13370 (mem.c:656):tds_free_all_results()
+21:41:46.274668 13371 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:41:46 with debug flags 0xffff.
+21:41:46.275113 13371 (util.c:333):tdserror(0x5de7f8376f50, 0x5de7f8377360, 20214, 0)
+21:41:46.275299 13371 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:41:46.275327 13371 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:41:46.275350 13371 (mem.c:656):tds_free_all_results()
+21:47:17.414374 13563 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:47:17 with debug flags 0xffff.
+21:47:17.414959 13563 (util.c:333):tdserror(0x60359d883f50, 0x60359d884360, 20214, 0)
+21:47:17.415117 13563 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:47:17.415150 13563 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:47:17.415184 13563 (mem.c:656):tds_free_all_results()
+21:50:38.636004 13645 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:50:38 with debug flags 0xffff.
+21:50:38.636265 13645 (util.c:333):tdserror(0x5b0f09906f50, 0x5b0f09907360, 20214, 0)
+21:50:38.636325 13645 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:50:38.636358 13645 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:50:38.636390 13645 (mem.c:656):tds_free_all_results()
+21:51:21.549429 13713 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:51:21 with debug flags 0xffff.
+21:51:21.549631 13713 (util.c:333):tdserror(0x5ea05fc08f50, 0x5ea05fc09360, 20214, 0)
+21:51:21.549674 13713 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:51:21.549702 13713 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:51:21.549736 13713 (mem.c:656):tds_free_all_results()
+21:56:25.916524 13870 (log.c:187):Starting log file for FreeTDS 1.3.17
+	on 2025-05-27 21:56:25 with debug flags 0xffff.
+21:56:25.916968 13870 (iconv.c:367):tds_iconv_open(0x5ef9a0cfff90, UTF-8)
+21:56:25.917818 13870 (iconv.c:198):local name for ISO-8859-1 is ISO-8859-1
+21:56:25.917925 13870 (iconv.c:198):local name for UTF-8 is UTF-8
+21:56:25.917951 13870 (iconv.c:198):local name for UCS-2LE is UCS-2LE
+21:56:25.917975 13870 (iconv.c:198):local name for UCS-2BE is UCS-2BE
+21:56:25.918040 13870 (iconv.c:389):setting up conversions for client charset "UTF-8"
+21:56:25.918066 13870 (iconv.c:391):preparing iconv for "UTF-8" <-> "UCS-2LE" conversion
+21:56:25.918615 13870 (iconv.c:430):tds_iconv_open: done
+21:56:25.918660 13870 (net.c:391):Connecting with protocol version 7.1
+21:56:25.918767 13870 (net.c:318):Connecting to 192.168.10.100 port 1433
+21:56:25.919386 13870 (net.c:340):tds_setup_socket: connect(2) returned "Operación en curso"
+21:56:26.614455 13870 (net.c:528):tds_open_socket() succeeded
+21:56:26.614659 13870 (packet.c:852):Sending packet
+0000 12 01 00 34 00 00 00 00-00 00 15 00 06 01 00 1b |...4.... ........|
+0010 00 01 02 00 1c 00 0c 03-00 28 00 04 ff 08 00 01 |........ .(......|
+0020 55 00 00 00 4d 53 53 51-4c 53 65 72 76 65 72 00 |U...MSSQ LServer.|
+0030 2e 36 00 00            -                        |.6..|
+
+21:56:26.624951 13870 (packet.c:410):Received packet
+0000 04 01 00 25 00 00 01 00-00 00 15 00 06 01 00 1b |...%.... ........|
+0010 00 01 02 00 1c 00 01 03-00 1d 00 00 ff 0c 00 10 |........ ........|
+0020 04 00 00 00 00         -                        |.....|
+
+21:56:26.625126 13870 (login.c:1342):detected crypt flag 0
+21:56:26.625295 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Allocating epoch #0
+21:56:26.625428 13870 (tls.c:202):GNUTLS: level 2:
+  added 3 protocols, 29 ciphersuites, 19 sig algos and 10 groups into priority list
+21:56:26.625522 13870 (tls.c:202):GNUTLS: level 2:
+  added 3 protocols, 29 ciphersuites, 19 sig algos and 10 groups into priority list
+21:56:26.625552 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Allocating epoch #1
+21:56:26.625584 13870 (tls.c:202):GNUTLS: level 4:
+  HSK[0x5ef9a0d1d8c0]: Adv. version: 3.3
+21:56:26.625639 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.02 (GNUTLS_AES_256_GCM_SHA384)
+21:56:26.625666 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.03 (GNUTLS_CHACHA20_POLY1305_SHA256)
+21:56:26.625692 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.01 (GNUTLS_AES_128_GCM_SHA256)
+21:56:26.625718 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 13.04 (GNUTLS_AES_128_CCM_SHA256)
+21:56:26.625771 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2c (GNUTLS_ECDHE_ECDSA_AES_256_GCM_SHA384)
+21:56:26.625793 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.a9 (GNUTLS_ECDHE_ECDSA_CHACHA20_POLY1305)
+21:56:26.625814 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.ad (GNUTLS_ECDHE_ECDSA_AES_256_CCM)
+21:56:26.625835 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.0a (GNUTLS_ECDHE_ECDSA_AES_256_CBC_SHA1)
+21:56:26.625856 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2b (GNUTLS_ECDHE_ECDSA_AES_128_GCM_SHA256)
+21:56:26.625876 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.ac (GNUTLS_ECDHE_ECDSA_AES_128_CCM)
+21:56:26.625897 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.09 (GNUTLS_ECDHE_ECDSA_AES_128_CBC_SHA1)
+21:56:26.625918 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.30 (GNUTLS_ECDHE_RSA_AES_256_GCM_SHA384)
+21:56:26.625939 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.a8 (GNUTLS_ECDHE_RSA_CHACHA20_POLY1305)
+21:56:26.625959 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.14 (GNUTLS_ECDHE_RSA_AES_256_CBC_SHA1)
+21:56:26.625979 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.2f (GNUTLS_ECDHE_RSA_AES_128_GCM_SHA256)
+21:56:26.626000 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.13 (GNUTLS_ECDHE_RSA_AES_128_CBC_SHA1)
+21:56:26.626020 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9d (GNUTLS_RSA_AES_256_GCM_SHA384)
+21:56:26.626041 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9d (GNUTLS_RSA_AES_256_CCM)
+21:56:26.626062 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.35 (GNUTLS_RSA_AES_256_CBC_SHA1)
+21:56:26.626082 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9c (GNUTLS_RSA_AES_128_GCM_SHA256)
+21:56:26.626103 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9c (GNUTLS_RSA_AES_128_CCM)
+21:56:26.626123 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.2f (GNUTLS_RSA_AES_128_CBC_SHA1)
+21:56:26.626144 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9f (GNUTLS_DHE_RSA_AES_256_GCM_SHA384)
+21:56:26.626164 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite cc.aa (GNUTLS_DHE_RSA_CHACHA20_POLY1305)
+21:56:26.626185 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9f (GNUTLS_DHE_RSA_AES_256_CCM)
+21:56:26.626205 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.39 (GNUTLS_DHE_RSA_AES_256_CBC_SHA1)
+21:56:26.626255 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.9e (GNUTLS_DHE_RSA_AES_128_GCM_SHA256)
+21:56:26.626281 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite c0.9e (GNUTLS_DHE_RSA_AES_128_CCM)
+21:56:26.626303 13870 (tls.c:202):GNUTLS: level 2:
+  Keeping ciphersuite 00.33 (GNUTLS_DHE_RSA_AES_128_CBC_SHA1)
+21:56:26.626345 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Supported EC Point Formats/11) for 'client hello'
+21:56:26.626381 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Supported EC Point Formats/11 (2 bytes)
+21:56:26.626403 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Record Size Limit/28) for 'client hello'
+21:56:26.626425 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Record Size Limit/28 (2 bytes)
+21:56:26.626446 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Session Ticket/35) for 'client hello'
+21:56:26.626468 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Session Ticket/35 (0 bytes)
+21:56:26.626489 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Maximum Record Size/1) for 'client hello'
+21:56:26.626510 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Post Handshake Auth/49) for 'client hello'
+21:56:26.626532 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Safe Renegotiation/65281) for 'client hello'
+21:56:26.626555 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Safe Renegotiation/65281 (1 bytes)
+21:56:26.626588 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Server Name Indication/0) for 'client hello'
+21:56:26.626610 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Compress Certificate/27) for 'client hello'
+21:56:26.626633 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Signature Algorithms/13) for 'client hello'
+21:56:26.626688 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (4.1) RSA-SHA256
+21:56:26.626722 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.9) RSA-PSS-SHA256
+21:56:26.626743 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.4) RSA-PSS-RSAE-SHA256
+21:56:26.626765 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (4.3) ECDSA-SHA256
+21:56:26.626785 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.7) EdDSA-Ed25519
+21:56:26.626806 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (5.1) RSA-SHA384
+21:56:26.626826 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.10) RSA-PSS-SHA384
+21:56:26.626847 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.5) RSA-PSS-RSAE-SHA384
+21:56:26.626867 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (5.3) ECDSA-SHA384
+21:56:26.626888 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.8) EdDSA-Ed448
+21:56:26.626908 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (6.1) RSA-SHA512
+21:56:26.626929 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.11) RSA-PSS-SHA512
+21:56:26.626950 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (8.6) RSA-PSS-RSAE-SHA512
+21:56:26.626970 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (6.3) ECDSA-SHA512
+21:56:26.626991 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (2.1) RSA-SHA1
+21:56:26.627012 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sent signature algo (2.3) ECDSA-SHA1
+21:56:26.627044 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Signature Algorithms/13 (34 bytes)
+21:56:26.627068 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Early Data/42) for 'client hello'
+21:56:26.627089 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Supported Versions/43) for 'client hello'
+21:56:26.627111 13870 (tls.c:202):GNUTLS: level 2:
+  Advertizing version 3.4
+21:56:26.627132 13870 (tls.c:202):GNUTLS: level 2:
+  Advertizing version 3.3
+21:56:26.627153 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Supported Versions/43 (5 bytes)
+21:56:26.627174 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (OCSP Status Request/5) for 'client hello'
+21:56:26.627196 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension OCSP Status Request/5 (5 bytes)
+21:56:26.627217 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Supported Groups/10) for 'client hello'
+21:56:26.627259 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group SECP256R1 (0x17)
+21:56:26.627281 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group SECP384R1 (0x18)
+21:56:26.627301 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group SECP521R1 (0x19)
+21:56:26.627322 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group X25519 (0x1d)
+21:56:26.627342 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group X448 (0x1e)
+21:56:26.627363 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group FFDHE2048 (0x100)
+21:56:26.627384 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group FFDHE3072 (0x101)
+21:56:26.627416 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group FFDHE4096 (0x102)
+21:56:26.627437 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group FFDHE6144 (0x103)
+21:56:26.627457 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sent group FFDHE8192 (0x104)
+21:56:26.627478 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Supported Groups/10 (22 bytes)
+21:56:26.627499 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Cookie/44) for 'client hello'
+21:56:26.627533 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Encrypt-then-MAC/22) for 'client hello'
+21:56:26.627555 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (PSK Key Exchange Modes/45) for 'client hello'
+21:56:26.627577 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension PSK Key Exchange Modes/45 (3 bytes)
+21:56:26.627599 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (SRTP/14) for 'client hello'
+21:56:26.627621 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Client Certificate Type/19) for 'client hello'
+21:56:26.627642 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Key Share/51) for 'client hello'
+21:56:26.627664 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sending key share for SECP256R1
+21:56:26.627944 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: sending key share for X25519
+21:56:26.628098 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension Key Share/51 (107 bytes)
+21:56:26.628121 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Extended Master Secret/23) for 'client hello'
+21:56:26.628143 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Server Certificate Type/20) for 'client hello'
+21:56:26.628165 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (ALPN/16) for 'client hello'
+21:56:26.628186 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (ClientHello Padding/21) for 'client hello'
+21:56:26.628208 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Sending extension ClientHello Padding/21 (152 bytes)
+21:56:26.628426 13870 (tls.c:202):GNUTLS: level 4:
+  EXT[0x5ef9a0d1d8c0]: Preparing extension (Pre Shared Key/41) for 'client hello'
+21:56:26.628476 13870 (tls.c:202):GNUTLS: level 4:
+  HSK[0x5ef9a0d1d8c0]: CLIENT HELLO was queued [512 bytes]
+21:56:26.628502 13870 (tls.c:202):GNUTLS: level 11:
+  HWRITE: enqueued [CLIENT HELLO] 512. Total 512 bytes.
+21:56:26.628524 13870 (tls.c:202):GNUTLS: level 11:
+  HWRITE FLUSH: 512 bytes in buffer.
+21:56:26.628563 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Preparing Packet Handshake(22) with length: 512 and min pad: 0
+21:56:26.628586 13870 (tls.c:202):GNUTLS: level 9:
+  ENC[0x5ef9a0d1d8c0]: cipher: NULL, MAC: MAC-NULL, Epoch: 0
+21:56:26.628609 13870 (tls.c:202):GNUTLS: level 11:
+  WRITE: enqueued 517 bytes for 0x5ef9a0d00360. Total 517 bytes.
+21:56:26.628630 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Sent Packet[1] Handshake(22) in epoch 0 and length: 517
+21:56:26.628652 13870 (tls.c:202):GNUTLS: level 11:
+  HWRITE: wrote 1 bytes, 0 bytes left.
+21:56:26.628673 13870 (tls.c:202):GNUTLS: level 11:
+  WRITE FLUSH: 517 bytes in buffer.
+21:56:26.628693 13870 (tls.c:147):in tds_push_func_login
+21:56:26.628715 13870 (tls.c:202):GNUTLS: level 11:
+  WRITE: wrote 517 bytes, 0 bytes left.
+21:56:26.628737 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[get_last_packet]:1138
+21:56:26.628759 13870 (tls.c:117):in tds_pull_func_login
+21:56:26.628799 13870 (packet.c:852):Sending packet
+0000 12 01 02 0d 00 00 00 00-16 03 03 02 00 01 00 01 |........ ........|
+0010 fc 03 03 1c 79 72 5b 42-33 1f a3 17 d0 88 5d 60 |....yr[B 3.....]`|
+0020 f5 93 de 0a b3 fb 73 0d-fa 2b b5 1a 71 05 8c 5f |......s. .+..q.._|
+0030 bf 49 cd 20 80 6b f7 be-2c ca 74 ca 42 68 b8 5d |.I. .k.. ,.t.Bh.]|
+0040 b9 0d 51 d6 2f 53 1d 00-05 f6 fb 25 85 85 96 10 |..Q./S.. ...%....|
+0050 71 57 2e dc 00 3a 13 02-13 03 13 01 13 04 c0 2c |qW...:.. .......,|
+0060 cc a9 c0 ad c0 0a c0 2b-c0 ac c0 09 c0 30 cc a8 |.......+ .....0..|
+0070 c0 14 c0 2f c0 13 00 9d-c0 9d 00 35 00 9c c0 9c |.../.... ...5....|
+0080 00 2f 00 9f cc aa c0 9f-00 39 00 9e c0 9e 00 33 |./...... .9.....3|
+0090 01 00 01 79 00 0b 00 02-01 00 00 1c 00 02 40 01 |...y.... ......@.|
+00a0 00 23 00 00 ff 01 00 01-00 00 0d 00 22 00 20 04 |.#...... ....". .|
+00b0 01 08 09 08 04 04 03 08-07 05 01 08 0a 08 05 05 |........ ........|
+00c0 03 08 08 06 01 08 0b 08-06 06 03 02 01 02 03 00 |........ ........|
+00d0 2b 00 05 04 03 04 03 03-00 05 00 05 01 00 00 00 |+....... ........|
+00e0 00 00 0a 00 16 00 14 00-17 00 18 00 19 00 1d 00 |........ ........|
+00f0 1e 01 00 01 01 01 02 01-03 01 04 00 2d 00 03 02 |........ ....-...|
+0100 01 00 00 33 00 6b 00 69-00 17 00 41 04 56 63 a9 |...3.k.i ...A.Vc.|
+0110 6c a9 69 5f 8e e4 9d 76-2a 55 db 41 a9 ae e7 d0 |l.i_...v *U.A....|
+0120 44 15 a3 7e 55 6d a3 18-a0 64 eb b1 ed 8f 86 1d |D..~Um.. .d......|
+0130 31 52 9d d1 6f 8c 57 7f-45 a3 50 35 42 75 1d 40 |1R..o.W. E.P5Bu.@|
+0140 66 1c c1 78 bf 6e a8 a8-8b 32 d9 85 2e 00 1d 00 |f..x.n.. .2......|
+0150 20 e1 e9 e1 f1 95 6c bc-b0 d1 61 a1 04 24 f5 88 | .....l. ..a..$..|
+0160 89 21 8f c6 77 0e af 0c-07 60 16 69 8b e4 3d 1c |.!..w... .`.i..=.|
+0170 38 00 15 00 98 00 00 00-00 00 00 00 00 00 00 00 |8....... ........|
+0180 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+0190 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01a0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01b0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01c0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01d0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01e0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+01f0 00 00 00 00 00 00 00 00-00 00 00 00 00 00 00 00 |........ ........|
+0200 00 00 00 00 00 00 00 00-00 00 00 00 00          |........ .....|
+
+21:56:26.637000 13870 (packet.c:410):Received packet
+0000 12 01 02 6b 00 00 00 00-16 03 01 02 5e 02 00 00 |...k.... ....^...|
+0010 4d 03 01 68 36 61 b8 f5-23 6f b0 4a 9a 8c ca 3b |M..h6a.. #o.J...;|
+0020 2f 27 31 bf ad 86 3d ab-ff ea 6b a6 2a cb f0 46 |/'1...=. ..k.*..F|
+0030 ea 13 43 20 3a 1f 00 00-60 15 52 57 42 69 c2 ce |..C :... `.RWBi..|
+0040 cf c4 95 1a da 5a 2c b5-07 f0 5d 92 20 05 dc 1a |.....Z,. ..]. ...|
+0050 fb 51 14 fc 00 2f 00 00-05 ff 01 00 01 00 0b 00 |.Q.../.. ........|
+0060 02 05 00 02 02 00 01 ff-30 82 01 fb 30 82 01 64 |........ 0...0..d|
+0070 a0 03 02 01 02 02 10 4f-73 97 20 ea 67 a3 90 4a |.......O s. .g..J|
+0080 41 40 2d 3b ad e7 c3 30-0d 06 09 2a 86 48 86 f7 |A@-;...0 ...*.H..|
+0090 0d 01 01 05 05 00 30 3b-31 39 30 37 06 03 55 04 |......0; 1907..U.|
+00a0 03 1e 30 00 53 00 53 00-4c 00 5f 00 53 00 65 00 |..0.S.S. L._.S.e.|
+00b0 6c 00 66 00 5f 00 53 00-69 00 67 00 6e 00 65 00 |l.f._.S. i.g.n.e.|
+00c0 64 00 5f 00 46 00 61 00-6c 00 6c 00 62 00 61 00 |d._.F.a. l.l.b.a.|
+00d0 63 00 6b 30 20 17 0d 32-35 30 35 32 30 30 30 32 |c.k0 ..2 50520002|
+00e0 31 33 33 5a 18 0f 32 30-35 35 30 35 32 30 30 30 |133Z..20 55052000|
+00f0 32 31 33 33 5a 30 3b 31-39 30 37 06 03 55 04 03 |2133Z0;1 907..U..|
+0100 1e 30 00 53 00 53 00 4c-00 5f 00 53 00 65 00 6c |.0.S.S.L ._.S.e.l|
+0110 00 66 00 5f 00 53 00 69-00 67 00 6e 00 65 00 64 |.f._.S.i .g.n.e.d|
+0120 00 5f 00 46 00 61 00 6c-00 6c 00 62 00 61 00 63 |._.F.a.l .l.b.a.c|
+0130 00 6b 30 81 9f 30 0d 06-09 2a 86 48 86 f7 0d 01 |.k0..0.. .*.H....|
+0140 01 01 05 00 03 81 8d 00-30 81 89 02 81 81 00 ca |........ 0.......|
+0150 52 36 6f 82 31 f1 59 c4-d6 e4 8a bb 29 60 c8 15 |R6o.1.Y. ....)`..|
+0160 7e 25 5c 60 de 39 7d d6-6d b8 d6 c4 26 60 34 c5 |~%\`.9}. m...&`4.|
+0170 89 c3 9b 90 bf 26 d9 6e-5c 0e 16 43 5d c2 91 c4 |.....&.n \..C]...|
+0180 cf 80 60 9b d6 1e 98 87-1f b5 aa 0e 4d 3b f8 0b |..`..... ....M;..|
+0190 42 3f 7f 95 87 d8 d1 d6-a6 e0 ba 58 c7 74 59 68 |B?...... ...X.tYh|
+01a0 12 db 64 4a 1d fe bb ce-a2 cb b1 c1 f7 f4 7b 74 |..dJ.... ......{t|
+01b0 04 0d fe 6f 05 cf ea 7f-1c a1 f6 3d 6c e3 8c 90 |...o.... ...=l...|
+01c0 15 9d 6b 2f 02 46 82 40-fe c3 4f 59 0a ba cf 02 |..k/.F.@ ..OY....|
+01d0 03 01 00 01 30 0d 06 09-2a 86 48 86 f7 0d 01 01 |....0... *.H.....|
+01e0 05 05 00 03 81 81 00 2b-80 c7 74 ae b2 6a 19 c1 |.......+ ..t..j..|
+01f0 17 af 92 55 88 21 cb f9-c5 8e a8 e5 f9 ed 97 cf |...U.!.. ........|
+0200 a7 6e 30 9c 12 84 f3 de-a1 7e 1e f3 ac 22 64 52 |.n0..... .~..."dR|
+0210 ae 2e bb 3d 09 8e d4 63-6f 82 73 b4 24 de 63 8a |...=...c o.s.$.c.|
+0220 00 2b 98 4d 2d 4a f1 2f-3d c6 3b 56 d7 95 7f c6 |.+.M-J./ =.;V....|
+0230 5e 33 ef 5e 11 c0 7f 5e-62 53 94 eb 05 94 e1 6f |^3.^...^ bS.....o|
+0240 a6 1b 2f 58 d1 32 ac f4-a9 7c 2b 08 1d a1 89 0f |../X.2.. .|+.....|
+0250 3e e2 13 3c f5 46 db d8-be 4b 80 ce 23 68 85 67 |>..<.F.. .K..#h.g|
+0260 ff 4b 7e d3 6d 0f 70 0e-00 00 00                |.K~.m.p. ...|
+
+21:56:26.637290 13870 (tls.c:202):GNUTLS: level 10:
+  READ: Got 5 bytes from 0x5ef9a0d00360
+21:56:26.637313 13870 (tls.c:202):GNUTLS: level 10:
+  READ: read 5 bytes from 0x5ef9a0d00360
+21:56:26.637334 13870 (tls.c:202):GNUTLS: level 10:
+  RB: Have 0 bytes into buffer. Adding 5 bytes.
+21:56:26.637355 13870 (tls.c:202):GNUTLS: level 10:
+  RB: Requested 5 bytes
+21:56:26.637378 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: SSL 3.1 Handshake packet received. Epoch 0, length: 606
+21:56:26.637400 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Expected Packet Handshake(22)
+21:56:26.637421 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Received Packet Handshake(22) with length: 606
+21:56:26.637458 13870 (tls.c:117):in tds_pull_func_login
+21:56:26.637490 13870 (tls.c:202):GNUTLS: level 10:
+  READ: Got 606 bytes from 0x5ef9a0d00360
+21:56:26.637511 13870 (tls.c:202):GNUTLS: level 10:
+  READ: read 606 bytes from 0x5ef9a0d00360
+21:56:26.637531 13870 (tls.c:202):GNUTLS: level 10:
+  RB: Have 5 bytes into buffer. Adding 606 bytes.
+21:56:26.637551 13870 (tls.c:202):GNUTLS: level 10:
+  RB: Requested 611 bytes
+21:56:26.637579 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Decrypted Packet[0] Handshake(22) with length: 606
+21:56:26.637604 13870 (tls.c:202):GNUTLS: level 4:
+  HSK[0x5ef9a0d1d8c0]: SERVER HELLO (2) was received. Length 77[602], frag offset 0, frag length: 77, sequence: 0
+21:56:26.637628 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[get_last_packet]:1130
+21:56:26.637650 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/buffers.c[_gnutls_handshake_io_recv_int]:1374
+21:56:26.637671 13870 (tls.c:202):GNUTLS: level 4:
+  HSK[0x5ef9a0d1d8c0]: Server's version: 3.1
+21:56:26.637696 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[read_server_hello]:1984
+21:56:26.637717 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[_gnutls_recv_handshake]:1656
+21:56:26.637738 13870 (tls.c:202):GNUTLS: level 3:
+  ASSERT: ../../lib/handshake.c[handshake_client]:3093
+21:56:26.637767 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Start of epoch cleanup
+21:56:26.637788 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: End of epoch cleanup
+21:56:26.637812 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Epoch #0 freed
+21:56:26.637833 13870 (tls.c:202):GNUTLS: level 5:
+  REC[0x5ef9a0d1d8c0]: Epoch #1 freed
+21:56:26.638039 13870 (tls.c:567):handshake failed: A packet with illegal or unsupported version was received.
+21:56:26.638062 13870 (login.c:599):login packet rejected
+21:56:26.638084 13870 (query.c:3757):tds_disconnect() 
+21:56:26.638287 13870 (util.c:179):Changed query state from IDLE to DEAD
+21:56:26.638324 13870 (util.c:333):tdserror(0x5ef9a0cfff50, 0x5ef9a0d00360, 20002, 0)
+21:56:26.638376 13870 (util.c:363):tdserror: client library returned TDS_INT_CANCEL(2)
+21:56:26.638398 13870 (util.c:386):tdserror: returning TDS_INT_CANCEL(2)
+21:56:26.638420 13870 (mem.c:656):tds_free_all_results()
+
+
+Nuevo log:
+
+cat /home/javier/freetds.config.log
+cat: /home/javier/freetds.config.log: No existe el archivo o el directorio

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora de Consumo Eléctrico</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .electro-card {
+            background: #eaf2f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .result {
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Consumo Eléctrico</h1>
+        
+        <?php
+        class Electrodomestico {
+            private $nombre;
+            private $potencia; // en kW
+            private $horasUso;
+            private $costoKWh;
+            
+            public function __construct($nombre, $potencia, $horasUso, $costoKWh = 0.18) {
+                $this->nombre = $nombre;
+                $this->potencia = $potencia;
+                $this->horasUso = $horasUso;
+                $this->costoKWh = $costoKWh;
+            }
+            
+            public function calcularConsumoDiario() {
+                return $this->potencia * $this->horasUso * $this->costoKWh;
+            }
+            
+            public function mostrarResultado() {
+                $consumo = $this->calcularConsumoDiario();
+                echo "<div class='electro-card'>";
+                echo "<h3>{$this->nombre}</h3>";
+                echo "<p>Potencia: {$this->potencia} kW</p>";
+                echo "<p>Horas de uso diario: {$this->horasUso} h</p>";
+                echo "<p class='result'>Costo diario: $" . number_format($consumo, 2) . "</p>";
+                echo "</div>";
+            }
+        }
+
+        // Crear electrodomésticos
+        $electrodomesticos = [
+            new Electrodomestico("Refrigerador", 0.2, 24),
+            new Electrodomestico("Televisor LED", 0.08, 5),
+            new Electrodomestico("Lavadora", 0.5, 2),
+            new Electrodomestico("Aire Acondicionado", 1.5, 8)
+        ];
+
+        // Mostrar resultados
+        foreach ($electrodomesticos as $electro) {
+            $electro->mostrarResultado();
+        }
+        ?>
+    </div>
+</body>
+</html>
