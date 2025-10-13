@@ -1,231 +1,276 @@
-def generate_fake_ventas(num_ventas, puntos_venta, productos, hora_inicio=8, hora_fin=22):
-    """
-    Genera ventas simuladas utilizando una distribución de probabilidad ponderada para la hora,
-    concentrando las ventas en horarios pico para mayor realismo.
-    """
-    fake = Faker('es_ES')
-    ventas = []
-    detalle_ventas = []
-
-    # Definición de bloques horarios y sus pesos (probabilidades relativas)
-    # (Bloque, Peso) -> Mayor peso = más ventas en ese bloque.
-    bloques_horarios = [
-        (range(8, 11),  10),  # Mañana (baja actividad)
-        (range(11, 14), 35),  # Pico Mediodía (muy alta actividad)
-        (range(14, 18), 20),  # Tarde (actividad media)
-        (range(18, 21), 30),  # Pico Tarde/Noche (alta actividad)
-        (range(21, 23), 5),   # Cierre (muy baja actividad)
-    ]
-    horas_posibles, pesos = zip(*bloques_horarios)
-
-    # Horarios pico para determinar la cantidad de cajas abiertas
-    horarios_pico_cajas = list(range(11,15)) + list(range(18,22))
-
-    for _ in range(num_ventas):
-        # 1. Elegir un bloque horario basado en la distribución de probabilidad (pesos)
-        bloque_elegido = random.choices(horas_posibles, weights=pesos, k=1)[0]
-        
-        # 2. Elegir una hora y minuto aleatorios DENTRO de ese bloque
-        hora = random.choice(bloque_elegido)
-        minuto = random.randint(0, 59)
-        fecha = datetime.combine(date.today(), time(hour=hora, minute=minuto))
-
-        # 3. Determinar puntos de venta activos (cajas abiertas)
-        if hora in horarios_pico_cajas:
-            puntos_activos = puntos_venta  # Todas las cajas abiertas
-        else:
-            # Fuera de hora pico, solo la mitad de las cajas (mínimo 1)
-            num_cajas_abiertas = max(1, len(puntos_venta) // 2)
-            puntos_activos = random.sample(puntos_venta, k=num_cajas_abiertas)
-        punto_venta = random.choice(puntos_activos)
-        # Generar venta
-        venta_id = len(ventas)+1
-        total_productos = random.randint(1,6)
-        productos_venta = random.sample(productos, k=total_productos)
-        total = 0
-        total_iva = 0
-        descuento = round(random.uniform(0, 50),2) if random.random() < 0.2 else 0
-        for prod in productos_venta:
-            cantidad = random.randint(1,5)
-            precio_unitario = round(random.uniform(100, 2000),2)
-            monto_iva = round(precio_unitario * cantidad * 0.21,2)
-            subtotal = round(precio_unitario * cantidad,2)
-            precio_final = subtotal + monto_iva
-            detalle_ventas.append({
-                "venta_id": venta_id,
-                "producto_id": prod.get("id", 1),
-                "cantidad": cantidad,
-                "precio_unitario": precio_unitario,
-                "precio_final": precio_final,
-                "monto_iva": monto_iva,
-                "subtotal": subtotal
-            })
-            total += precio_final
-            total_iva += monto_iva
-        ventas.append({
-            "id": venta_id,
-            "fecha": fecha,
-            "total": total,
-            "total_iva": total_iva,
-            "descuento": descuento,
-            "forma_pago": random.choice(["EFECTIVO","TARJETA","DEBITO","QR"]),
-            "estado": "FINALIZADA",
-            "observaciones": fake.sentence(),
-            "punto_venta_id": punto_venta["id"]
-        })
-    return ventas, detalle_ventas
-
 from faker import Faker
-from datetime import date, timedelta, datetime, time
 import random
-
-def generate_fake_puntos_venta(num_puntos=12):
-    """Genera una lista de puntos de venta simulados (caja1 a caja12)"""
-    fake = Faker('es_ES')
-    puntos_venta = []
-    for i in range(1, num_puntos+1):
-        puntos_venta.append({
-            "id": i,
-            "nombre": f"caja{i}",
-            "direccion": fake.address(),
-            "telefono": fake.phone_number()
-        })
-    return puntos_venta
+import math
+from decimal import Decimal
+from datetime import datetime, timedelta
 
 def generate_fake_product_data(num_products):
-    fake = Faker('es_ES') # Puedes usar 'es_ES' para datos en español o 'en_US'
+    fake = Faker('es_ES')
     products = []
-
-    # Lista de tipos de productos alimenticios para combinar
-    tipos_alimentos = [
-        # Lácteos y panificados
-        "Leche", "Yogur", "Queso", "Pan", "Galletas", "Manteca", "Crema", "Flan", "Postre", "Budín",
-        # Cereales y harinas
-        "Arroz", "Pasta", "Harina", "Cereal", "Avena", "Polenta", "Fideos", "Tortillas",
-        # Azúcares y aceites
-        "Aceite", "Azúcar", "Sal", "Vinagre", "Miel", "Salsa", "Mayonesa", "Ketchup",
-        # Bebidas
-        "Café", "Té", "Jugo", "Agua", "Gaseosa", "Cerveza", "Vino", "Energizante",
-        # Carnes y proteínas
-        "Carne", "Pollo", "Pescado", "Cerdo", "Hamburguesa", "Salchicha", "Chorizo", "Milanesa",
-        # Frutas y verduras
-        "Frutas", "Verduras", "Banana", "Manzana", "Naranja", "Papa", "Tomate", "Lechuga", "Cebolla",
-        # Conservas y congelados
-        "Mermelada", "Chocolate", "Sopa", "Enlatados", "Congelados", "Embutidos", "Pickles", "Helado",
-        # Limpieza y hogar
-        "Detergente", "Lavandina", "Jabón", "Shampoo", "Acondicionador", "Papel Higiénico", "Servilleta", "Toalla",
-        # Higiene personal
-        "Desodorante", "Pasta Dental", "Cepillo de Dientes", "Toallitas", "Algodón", "Hisopos"
+    
+    # Productos de supermercado organizados por categoría (ID 1-7)
+    productos_por_categoria = {
+        1: [  # Lácteos y Huevos
+            "Leche Entera 1L", "Leche Desnatada 1L", "Yogur Natural", "Yogur de Fresa", 
+            "Queso Cheddar 200g", "Queso Mozzarella 200g", "Mantequilla 250g", "Nata para Cocinar 200ml",
+            "Huevos Blancos Pack 12", "Huevos Camperos Pack 6", "Yogur Griego", "Queso Parmesano 150g"
+        ],
+        2: [  # Frutas y Verduras
+            "Manzanas Royal Gala 1kg", "Plátanos Canarios 1kg", "Naranjas Valencia 1kg", 
+            "Tomates Pera 500g", "Lechuga Iceberg", "Zanahorias 1kg", "Cebollas Blancas 1kg",
+            "Patatas 2kg", "Brócoli", "Aguacates Hass", "Limones 500g", "Uvas Blancas 500g"
+        ],
+        3: [  # Carnes y Pescados
+            "Pechuga de Pollo 500g", "Filete de Ternera 400g", "Salchichas Frescas Pack 6",
+            "Salmón Fresco 300g", "Merluza 400g", "Lomo de Cerdo 500g", "Hamburguesas Vacuno 4ud",
+            "Bacon Ahumado 200g", "Pulpa de Cangrejo 150g", "Filetes de Pescado Blanco 400g"
+        ],
+        4: [  # Panadería
+            "Pan de Molde Integral", "Baguette Fresca", "Croissants Mantequilla Pack 4",
+            "Donuts Chocolate Pack 6", "Magdalenas Caseras Pack 6", "Tarta de Santiago",
+            "Pan de Centeno", "Bollos Leche Pack 4", "Palmeras Chocolate", "Napolitanas Pack 4"
+        ],
+        5: [  # Bebidas
+            "Agua Mineral 1.5L", "Coca-Cola 2L", "Zumo de Naranja 1L", "Cerveza Lager Pack 6",
+            "Vino Tinto Rioja 750ml", "Café Molido 250g", "Té Verde 20 bolsitas", "Refresco Naranja 2L",
+            "Leche de Almendras 1L", "Batido de Fresa 1L", "Bebida Energética 500ml", "Sidra Natural 750ml"
+        ],
+        6: [  # Congelados
+            "Pizza 4 Quesos", "Lasagna Congelada 500g", "Patatas Fritas 1kg", 
+            "Helado Vainilla 1L", "Verduras Mixtas 1kg", "Filetes de Pescado 400g",
+            "Croquetas Jamón 12ud", "Nuggets Pollo 20ud", "Frutas del Bosque 500g", "Empanadillas Carne 6ud"
+        ],
+        7: [  # Despensa
+            "Arroz Largo 1kg", "Pasta Espagueti 500g", "Aceite de Oliva 1L", "Tomate Frito 500g",
+            "Atún en Aceite Lata", "Garbanzos Cocidos 400g", "Salsa de Soja 250ml", "Harina Trigo 1kg",
+            "Azúcar Blanco 1kg", "Sal Marina 1kg", "Vinagre de Vino 500ml", "Miel Natural 500g"
+        ]
+    }
+    
+    marcas_supermercado = [
+        "Hacendado", "Blanc", "Bosque Verde", "Deliplus", "Mercadona", "Carrefour",
+        "Aliada", "DIA", "Eroski", "Auchan", "El Corte Inglés", "Caprabo"
     ]
+    
+    # Precios realistas por categoría (mínimo, máximo)
+    precios_por_categoria = {
+        1: (0.80, 8.50),    # Lácteos
+        2: (1.20, 6.00),    # Frutas/Verduras
+        3: (3.50, 25.00),   # Carnes/Pescados
+        4: (1.00, 12.00),   # Panadería
+        5: (0.60, 15.00),   # Bebidas
+        6: (2.50, 18.00),   # Congelados
+        7: (0.50, 9.00)     # Despensa
+    }
 
-    # Lista de adjetivos o complementos para hacer los nombres más variados
-    complementos = [
-        "entero", "descremado", "integral", "blanco", "de trigo", "extra virgen",
-        "refinado", "molido", "instantáneo", "negro", "verde", "000", "0000",
-        "fresco", "magro", "trozado", "enlatado", "orgánico", "natural", "light",
-        "con fibra", "sin azúcar", "premium", "artesanal", "casero", "condensada",
-        "de colores", "de frutas", "de verduras", "ahumado", "dulce", "salado"
-    ]
-
-    for i in range(num_products):
-        # Elegir un tipo de alimento principal
-        nombre_base = random.choice(tipos_alimentos)
-
-        # Opcionalmente, añadir un complemento para mayor variedad
-        if random.random() > 0.3: # 70% de probabilidad de añadir un complemento
-            complemento_aleatorio = random.choice(complementos)
-            # Asegurarse de que el complemento tenga sentido con el nombre base
-            if "Leche" in nombre_base and ("entero" in complemento_aleatorio or "descremado" in complemento_aleatorio):
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Pan" in nombre_base and "integral" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Aceite" in nombre_base and "extra virgen" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Arroz" in nombre_base and "integral" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Café" in nombre_base and ("molido" in complemento_aleatorio or "instantáneo" in complemento_aleatorio):
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Chocolate" in nombre_base and ("amargo" in complemento_aleatorio or "con leche" in complemento_aleatorio):
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Jugo" in nombre_base and "natural" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif "Embutidos" in nombre_base and "ahumado" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            elif nombre_base in ["Frutas", "Verduras"] and "orgánico" in complemento_aleatorio:
-                nombre = f"{nombre_base} {complemento_aleatorio}"
-            else:
-                nombre = f"{nombre_base} {fake.word()}" # Si no hay un match directo, usar una palabra al azar de faker
-
-        else:
-            nombre = nombre_base
-
-
-        codigo = fake.unique.ean13() # esto es para tratar de ponerle un codigo de barras lo mas realista posible
-
-        # Fecha de vencimiento: entre 1 mes y 1 año (365 días) a partir de hoy
+    for _ in range(num_products):
+        categoria_id = random.randint(1, 7)  # Tus categorías van del 1 al 7
+        producto_base = random.choice(productos_por_categoria[categoria_id])
+        marca = random.choice(marcas_supermercado)
         
-        dias_para_vencimiento = random.randint(30, 365)
-        fecha_vencimiento = date.today() + timedelta(days=dias_para_vencimiento)
-
+        # Formato de nombre con marca
+        product_name = f"{marca} {producto_base}"
+        
+        # Precio según categoría
+        precio_min, precio_max = precios_por_categoria[categoria_id]
+        precio = round(random.uniform(precio_min, precio_max), 2)
+        
+        # Stock realista
+        stock = random.randint(10, 200)
+        
         products.append({
-            "id": i+1,
-            "nombre_producto": nombre,
-            "codigo": codigo,
-            "fecha_vencimiento": fecha_vencimiento
+            'nombre': product_name,
+            'codigo_barras': fake.ean(length=13),
+            'precio': precio,
+            'stock': stock,
+            'categoria_id': categoria_id  # Ahora los IDs 1-7 existen en Categorias
+        })
+    
+    return products
+
+def distribucion_poisson(lamda):
+    """Genera números siguiendo una distribución de Poisson"""
+    L = math.exp(-lamda)
+    k = 0
+    p = 1
+    while p > L:
+        k += 1
+        p *= random.random()
+    return k - 1
+
+def get_hora_pico_probabilidad():
+    """Probabilidad de ventas por hora del día (distribución normal)"""
+    hora_actual = datetime.now().hour
+    # Media en las 14:00 (hora pico), desviación de 3 horas
+    media = 14
+    desviacion = 3
+    probabilidad = math.exp(-((hora_actual - media) ** 2) / (2 * desviacion ** 2))
+    return probabilidad
+
+def simulate_and_insert_data(db_manager, num_sales):
+    """
+    Simula ventas realistas de supermercado con distribuciones de probabilidad
+    """
+    productos = db_manager.get_all_products()
+    if not productos:
+        return {"error": "No hay productos en la base de datos para simular ventas."}
+
+    ventas_exitosas = 0
+    productos_vendidos_totales = 0
+    
+    for i in range(num_sales):
+        # Número de items por venta (distribución Poisson)
+        num_items = distribucion_poisson(3.5) + 1  # Media de 4.5 items por venta
+        num_items = min(num_items, 15)  # Máximo 15 items por venta
+        
+        # Ajustar por hora del día (más ventas en horas pico)
+        prob_hora = get_hora_pico_probabilidad()
+        if random.random() > prob_hora * 0.8:  # Reducir ventas en horas valle
+            if random.random() < 0.3:  # 30% de probabilidad de saltar venta
+                continue
+        
+        # Seleccionar productos aleatorios
+        items_en_venta = random.sample(productos, min(num_items, len(productos)))
+        
+        if not items_en_venta:
+            continue
+        
+        detalles_venta = []
+        total_venta = Decimal('0.0')
+
+        for item in items_en_venta:
+            # Cantidad basada en distribución
+            cantidad = distribucion_poisson(1.5) + 1  # 1-4 unidades normalmente
+            cantidad = min(cantidad, 5)  # Máximo 5 unidades por producto
+            
+            # Verificar stock disponible
+            if item['stock'] < cantidad:
+                cantidad = item['stock']  # Vender solo lo disponible
+                if cantidad <= 0:
+                    continue  # Saltar producto sin stock
+
+            # Cálculos financieros
+            precio_unitario = Decimal(str(item['precio']))
+            subtotal = precio_unitario * Decimal(str(cantidad))
+            monto_iva = subtotal * Decimal('0.10')  # IVA reducido 10% para alimentación
+            precio_final = subtotal + monto_iva
+
+            detalles_venta.append({
+                'producto_id': item['id_producto'],
+                'cantidad': cantidad,
+                'precio_unitario': float(precio_unitario),
+                'subtotal': float(subtotal),
+                'monto_iva': float(monto_iva),
+                'precio_final': float(precio_final)
+            })
+            total_venta += precio_final
+            productos_vendidos_totales += cantidad
+
+        # Si no hay productos válidos, saltar esta venta
+        if not detalles_venta:
+            continue
+
+        # Forma de pago con distribución realista
+        formas_pago = ['EFECTIVO'] * 4 + ['TARJETA'] * 5 + ['TRANSFERENCIA'] * 1
+        forma_pago = random.choice(formas_pago)
+        
+        # Observaciones realistas
+        observaciones_opciones = [
+            'Compra semanal', 'Compra diaria', 'Productos frescos',
+            'Promoción especial', 'Cliente habitual', 'Compra online',
+            'Recogida en tienda', 'Sin observaciones'
+        ]
+        
+        venta_data = {
+            'total': float(total_venta),
+            'total_iva': float(sum(Decimal(str(d['monto_iva'])) for d in detalles_venta)),
+            'forma_pago': forma_pago,
+            'observaciones': random.choice(observaciones_opciones),
+            'detalles': detalles_venta
+        }
+
+        # Insertar venta en la base de datos
+        if db_manager.insert_venta(venta_data):
+            ventas_exitosas += 1
+
+    return {
+        "ventas": ventas_exitosas,
+        "productos_vendidos": productos_vendidos_totales,
+        "message": f"{ventas_exitosas} ventas simuladas ({productos_vendidos_totales} productos vendidos)"
+    }
+
+
+
+
+
+
+
+
+
+"""from faker import Faker
+import random
+from decimal import Decimal
+
+def generate_fake_product_data(num_products):
+    fake = Faker('es_ES')
+    products = []
+    for _ in range(num_products):
+        products.append({
+            'nombre': fake.ecommerce_name(),
+            'codigo_barras': fake.ean(length=13),
+            'precio': round(random.uniform(5.0, 250.0), 2),
+            'stock': random.randint(10, 200),
+            'categoria_id': random.randint(1, 5) # Asumiendo 5 categorías existentes
         })
     return products
 
-def simulate_and_insert_data(db_manager, num_ventas):
-    """
-    Orquesta la simulación e inserción de datos de ventas en la base de datos.
-    """
-    total_puntos_venta = 12
+def simulate_and_insert_data(db_manager, num_sales):
+    productos = db_manager.get_all_products()
+    if not productos:
+        return {"error": "No hay productos en la base de datos para simular ventas."}
 
-    # 1. Insertar puntos de venta si no existen
-    if db_manager.check_existing_data('puntos_venta') == 0:
-        print("No se encontraron puntos de venta. Generando e insertando...")
-        puntos_venta_data = generate_fake_puntos_venta(total_puntos_venta)
-        for pv in puntos_venta_data:
-            db_manager.insert_punto_venta(pv)
-        print(f"{total_puntos_venta} puntos de venta insertados.")
-    else:
-        print("Puntos de venta ya existen en la base de datos.")
-        puntos_venta_data = [{'id': i, 'nombre': f'caja{i}'} for i in range(1, total_puntos_venta + 1)]
+    ventas_exitosas = 0
+    for _ in range(num_sales):
+        num_items = random.randint(1, 4)
+        items_en_venta = random.sample(productos, min(num_items, len(productos)))
+        
+        detalles_venta = []
+        total_venta = 0
 
-    # 2. Obtener productos de la base de datos
-    productos_en_db = db_manager.get_all_products()
-    if not productos_en_db:
-        return {"error": "No hay productos en la base de datos. Por favor, carga productos primero."}
+        for item in items_en_venta:
+            cantidad = random.randint(1, 3)
+            if item['stock'] < cantidad:
+                continue # No hay suficiente stock para este item
 
-    # 3. Generar ventas y detalles
-    print(f"Generando {num_ventas} ventas simuladas...")
-    ventas, detalle_ventas = generate_fake_ventas(num_ventas, puntos_venta_data, productos_en_db)
+            precio_unitario = item['precio'] # Esto ya es un Decimal
+            subtotal = Decimal(cantidad) * precio_unitario
+            monto_iva = subtotal * Decimal('0.21') # Usar Decimal para el cálculo
+            precio_final = subtotal + monto_iva
 
-    # 4. Insertar ventas y detalles en la base de datos
-    ventas_insertadas = 0
-    detalles_insertados = 0
-    for venta in ventas:
-        # Insertar la venta y obtener su nuevo ID
-        venta_id_en_db = db_manager.insert_venta(venta)
-        if venta_id_en_db:
-            ventas_insertadas += 1
-            # Filtrar los detalles correspondientes a esta venta
-            detalles_de_esta_venta = [d for d in detalle_ventas if d['venta_id'] == venta['id']]
-            for detalle in detalles_de_esta_venta:
-                detalle['venta_id'] = venta_id_en_db # Actualizar con el ID real de la BD
-                if db_manager.insert_detalle_venta(detalle):
-                    detalles_insertados += 1
-            db_manager.connection.commit() # Commit por cada venta y sus detalles
+            detalles_venta.append({
+                'producto_id': item['id_producto'],
+                'cantidad': cantidad,
+                'precio_unitario': precio_unitario,
+                'subtotal': subtotal,
+                'monto_iva': monto_iva,
+                'precio_final': precio_final
+            })
+            total_venta += precio_final
 
-    return {
-        "message": f"Simulación completada. Ventas insertadas: {ventas_insertadas}. Detalles insertados: {detalles_insertados}.",
-        "ventas": ventas_insertadas,
-        "detalles": detalles_insertados
-    }
+        if not detalles_venta:
+            continue # No se agregaron productos a esta venta
 
-if __name__ == '__main__':
-    print("Este script ahora se importa como un módulo. Ejecútalo a través de app.py.")
-    print("Generando 5 productos alimenticios de ejemplo para demostración:")
-    sample_products = generate_fake_product_data(5)
-    for product in sample_products:
-        print(f"  - {product['nombre_producto']} (Código: {product['codigo']})")
+        forma_pago = random.choice(['EFECTIVO', 'TARJETA', 'TRANSFERENCIA'])
+        
+        venta_data = {
+            'total': total_venta,
+            'total_iva': sum(d['monto_iva'] for d in detalles_venta),
+            'forma_pago': forma_pago,
+            'observaciones': 'Venta generada por simulación',
+            'detalles': detalles_venta
+        }
+
+        if db_manager.insert_venta(venta_data):
+            ventas_exitosas += 1
+
+    return {"ventas": ventas_exitosas, "message": f"{ventas_exitosas} de {num_sales} ventas fueron simuladas exitosamente."}"""
